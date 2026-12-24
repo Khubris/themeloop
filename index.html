@@ -1,0 +1,949 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>ThemeLoop — New website themes every month</title>
+<meta name="description" content="ThemeLoop: a fresh WordPress theme every month, matched to your business with an AI Theme Finder and Brand Customizer. Join the free waitlist.">
+<meta property="og:title" content="ThemeLoop — New website themes every month">
+<meta property="og:description" content="One subscription, every theme. WordPress first, HTML export included. Join the free waitlist.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=IBM+Plex+Mono:wght@500;600&family=Manrope:wght@500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f6fb; --surface:#ffffff; --surface2:#eef1f8; --ink:#101527; --muted:#5b6478;
+  --line:#dbe1ee; --accent:#4f46e5; --accent-ink:#ffffff; --lime:#b8e62e; --lime-ink:#1c2b05;
+  --warn-bg:#fff4d6; --warn-ink:#6b5200; --warn-line:#ecd28a;
+  --shadow:0 18px 45px rgba(16,21,39,.12);
+  --radius:18px;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0c0f1a; --surface:#141926; --surface2:#1b2236; --ink:#eef1fa; --muted:#a3abc2;
+    --line:#2a3350; --accent:#818cf8; --accent-ink:#101527; --lime:#c6f04a; --lime-ink:#1c2b05;
+    --warn-bg:#2e270f; --warn-ink:#f2d98c; --warn-line:#5c4d17;
+    --shadow:0 18px 45px rgba(0,0,0,.45);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Manrope,system-ui,sans-serif;line-height:1.55;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.08;margin:0;letter-spacing:-.02em}
+p{margin:0}
+a{color:var(--accent)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{min-height:44px;cursor:pointer}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.mono{font-family:"IBM Plex Mono",monospace}
+
+/* preview strip */
+.preview-strip{background:var(--warn-bg);color:var(--warn-ink);border-bottom:1px solid var(--warn-line);
+  font-size:.86rem;font-weight:700;text-align:center;padding:9px 16px}
+.preview-strip span{font-weight:600}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:18px;padding:12px 0}
+.logo{display:flex;align-items:center;gap:10px;font-family:Archivo,sans-serif;font-weight:900;font-size:1.25rem;letter-spacing:-.03em;text-decoration:none;color:var(--ink)}
+.logo svg{width:34px;height:34px;flex:none}
+.logo em{font-style:normal;color:var(--accent)}
+.nav nav{display:flex;gap:4px;margin-left:auto}
+.nav nav a{color:var(--muted);text-decoration:none;font-weight:700;font-size:.92rem;padding:10px 12px;border-radius:10px;min-height:44px;display:flex;align-items:center}
+.nav nav a:hover{color:var(--ink);background:var(--surface2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;
+  padding:12px 20px;font-weight:800;text-decoration:none;transition:transform .15s,background .15s}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--accent);color:var(--accent-ink)}
+.btn-lime{background:var(--lime);color:var(--lime-ink)}
+.btn-ghost{background:var(--surface);color:var(--ink);border:1.5px solid var(--line)}
+.nav .btn{padding:10px 16px}
+@media(max-width:760px){.nav nav{display:none}.nav .btn{margin-left:auto}}
+
+/* hero */
+.hero{padding:56px 0 30px;display:grid;grid-template-columns:1.02fr .98fr;gap:44px;align-items:center}
+@media(max-width:900px){.hero{grid-template-columns:1fr;padding-top:36px;gap:30px}}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);
+  border-radius:999px;padding:6px 14px;font-size:.82rem;font-weight:800;color:var(--muted)}
+.eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--lime);display:inline-block}
+.hero h1{font-size:clamp(2.4rem,6vw,4rem);font-weight:900;margin:18px 0 16px}
+.hero h1 .hl{position:relative;white-space:nowrap}
+.hero h1 .hl::after{content:"";position:absolute;left:0;right:0;bottom:.06em;height:.32em;background:var(--lime);z-index:-1;border-radius:4px;opacity:.85}
+.hero .sub{font-size:1.13rem;color:var(--muted);max-width:34rem}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.hero-points{display:flex;gap:18px;flex-wrap:wrap;margin-top:22px;color:var(--muted);font-size:.9rem;font-weight:700}
+.hero-points span::before{content:"✓ ";color:var(--accent);font-weight:900}
+
+/* browser mockup */
+.stage{position:relative}
+.browser{background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);overflow:hidden}
+.browser-bar{display:flex;align-items:center;gap:8px;padding:11px 14px;border-bottom:1px solid var(--line);background:var(--surface2)}
+.dot{width:11px;height:11px;border-radius:50%}
+.url{flex:1;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:5px 12px;
+  font-family:"IBM Plex Mono",monospace;font-size:.78rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stage-tag{position:absolute;top:-14px;right:16px;background:var(--ink);color:var(--bg);font-size:.78rem;
+  font-weight:800;padding:6px 12px;border-radius:999px;z-index:2}
+@media(prefers-color-scheme:dark){.stage-tag{background:var(--lime);color:var(--lime-ink)}}
+
+/* theme preview (driven by JS vars) */
+.tp{--tp-primary:#4f46e5;--tp-accent:#b8e62e;--tp-bg:#ffffff;--tp-ink:#14172b;--tp-soft:#eef0ff;
+  --tp-head:Archivo,sans-serif;--tp-body:Manrope,sans-serif;
+  background:var(--tp-bg);color:var(--tp-ink);font-family:var(--tp-body);min-height:430px;display:flex;flex-direction:column}
+.tp-nav{display:flex;align-items:center;gap:16px;padding:16px 22px}
+.tp-brand{font-family:var(--tp-head);font-weight:800;font-size:1.05rem;letter-spacing:-.02em}
+.tp-brand b{color:var(--tp-primary)}
+.tp-links{margin-left:auto;display:flex;gap:16px;font-size:.85rem;font-weight:700;opacity:.75}
+.tp-cta{background:var(--tp-primary);color:#fff;border-radius:9px;padding:8px 14px;font-size:.85rem;font-weight:800}
+.tp-hero{padding:26px 22px 8px}
+.tp-kicker{font-size:.75rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--tp-primary)}
+.tp-hero h3{font-family:var(--tp-head);font-size:clamp(1.7rem,4.5vw,2.3rem);font-weight:800;margin:8px 0 10px;max-width:16ch}
+.tp-hero p{opacity:.72;max-width:42ch;font-size:.98rem}
+.tp-actions{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.tp-btn{background:var(--tp-primary);color:#fff;border-radius:10px;padding:11px 18px;font-weight:800;font-size:.92rem}
+.tp-btn.alt{background:transparent;color:var(--tp-ink);border:1.5px solid color-mix(in srgb,var(--tp-ink) 25%,transparent)}
+.tp-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:22px}
+.tp-card{background:var(--tp-soft);border-radius:14px;padding:16px}
+.tp-card .ic{width:34px;height:34px;border-radius:10px;background:var(--tp-accent);display:grid;place-items:center;font-size:1rem;margin-bottom:10px}
+.tp-card h4{margin:0 0 4px;font-family:var(--tp-head);font-size:.98rem}
+.tp-card p{margin:0;font-size:.85rem;opacity:.7}
+.tp-foot{margin-top:auto;padding:14px 22px;border-top:1px solid color-mix(in srgb,var(--tp-ink) 12%,transparent);
+  display:flex;justify-content:space-between;gap:12px;font-size:.8rem;opacity:.65;font-weight:700;flex-wrap:wrap}
+@media(max-width:520px){.tp-links{display:none}.tp-cards{grid-template-columns:1fr}.tp{min-height:0}}
+
+/* sections */
+section{padding:52px 0}
+.sec-head{max-width:42rem;margin-bottom:28px}
+.sec-head h2{font-size:clamp(1.7rem,4vw,2.4rem);font-weight:900;margin-bottom:10px}
+.sec-head p{color:var(--muted);font-size:1.05rem}
+.ai-tag{display:inline-block;background:var(--surface2);border:1px solid var(--line);color:var(--muted);
+  font-size:.74rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:4px 10px;margin-bottom:12px}
+
+/* theme cards */
+.theme-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:860px){.theme-grid{grid-template-columns:1fr}}
+.theme-card{text-align:left;background:var(--surface);border:2px solid var(--line);border-radius:var(--radius);
+  padding:0;overflow:hidden;width:100%;transition:border-color .15s,transform .15s}
+.theme-card:hover{transform:translateY(-3px)}
+.theme-card[aria-pressed="true"]{border-color:var(--accent)}
+.theme-thumb{height:150px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.theme-thumb .bar{height:10px;border-radius:5px;background:rgba(255,255,255,.55)}
+.theme-thumb .bar.dark{background:rgba(0,0,0,.28)}
+.theme-body{padding:18px}
+.theme-body h3{font-size:1.2rem;margin-bottom:6px}
+.theme-body p{color:var(--muted);font-size:.95rem}
+.theme-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.chip{font-size:.76rem;font-weight:800;background:var(--surface2);border-radius:999px;padding:4px 10px;color:var(--muted)}
+.chip.on{background:var(--lime);color:var(--lime-ink)}
+
+/* panels */
+.panel{min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:860px){.split{grid-template-columns:1fr}}
+label.f{display:block;font-weight:800;font-size:.9rem;margin-bottom:8px}
+input[type=text],input[type=email],select,textarea{width:100%;background:var(--bg);border:1.5px solid var(--line);
+  border-radius:12px;padding:12px 14px;min-height:48px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+.field{margin-bottom:18px}
+.hint{font-size:.85rem;color:var(--muted);margin-top:6px}
+
+/* quiz */
+.quiz-progress{display:flex;gap:6px;margin-bottom:20px}
+.quiz-progress i{flex:1;height:6px;border-radius:3px;background:var(--surface2)}
+.quiz-progress i.done{background:var(--accent)}
+.quiz-q{font-family:Archivo,sans-serif;font-size:1.3rem;font-weight:800;margin-bottom:16px}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;font-weight:700;width:100%}
+.opt:hover{border-color:var(--accent)}
+.opt small{display:block;color:var(--muted);font-weight:600;margin-top:2px}
+.quiz-foot{display:flex;justify-content:space-between;align-items:center;margin-top:18px;color:var(--muted);font-size:.88rem;font-weight:700}
+.link-btn{background:none;border:0;color:var(--accent);font-weight:800;padding:10px 6px}
+.rank-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.rank-row:last-of-type{border-bottom:0}
+.rank-row .name{font-weight:800;min-width:9.5rem}
+.rank-bar{flex:1;height:10px;background:var(--surface2);border-radius:5px;overflow:hidden}
+.rank-bar i{display:block;height:100%;background:var(--accent);border-radius:5px}
+.rank-row .pct{font-family:"IBM Plex Mono",monospace;font-weight:600;min-width:3rem;text-align:right}
+@media(max-width:520px){.rank-row .name{min-width:7rem}}
+
+/* customizer */
+.swatches{display:flex;gap:10px;flex-wrap:wrap}
+.swatch{width:52px;height:52px;border-radius:14px;border:2px solid var(--line);padding:0;position:relative;overflow:hidden}
+.swatch i{position:absolute;inset:0}
+.swatch i::after{content:"";position:absolute;right:0;top:0;bottom:0;width:38%;background:var(--sw2)}
+.swatch[aria-pressed="true"]{border-color:var(--accent);outline:2px solid var(--accent);outline-offset:2px}
+.font-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.font-opt{background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;text-align:left;width:100%}
+.font-opt[aria-pressed="true"]{border-color:var(--accent)}
+.font-opt .sample{font-size:1.25rem;line-height:1.2}
+.font-opt small{color:var(--muted);font-weight:700}
+pre.code{max-width:100%;background:#101527;color:#d7e0ff;border-radius:14px;padding:16px;overflow-x:auto;
+  font-family:"IBM Plex Mono",monospace;font-size:.82rem;line-height:1.6;margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.toast{font-size:.88rem;font-weight:800;color:var(--accent);align-self:center}
+
+/* pricing */
+.toggle{display:inline-flex;background:var(--surface2);border-radius:999px;padding:4px;gap:4px;margin-bottom:24px}
+.toggle button{border:0;background:transparent;border-radius:999px;padding:10px 18px;font-weight:800;color:var(--muted)}
+.toggle button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.price-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch}
+@media(max-width:860px){.price-grid{grid-template-columns:1fr}}
+.price-card{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);padding:26px;display:flex;flex-direction:column}
+.price-card.featured{border-color:var(--accent);position:relative}
+.price-card .pop{position:absolute;top:-13px;left:22px;background:var(--lime);color:var(--lime-ink);
+  font-size:.76rem;font-weight:900;padding:4px 12px;border-radius:999px}
+.price-card h3{font-size:1.15rem}
+.price{font-family:Archivo,sans-serif;font-size:2.6rem;font-weight:900;margin:12px 0 2px}
+.price small{font-size:1rem;color:var(--muted);font-weight:700}
+.price-card ul{list-style:none;padding:0;margin:18px 0 22px;display:grid;gap:10px;color:var(--muted);font-weight:600;font-size:.95rem}
+.price-card li::before{content:"✓ ";color:var(--accent);font-weight:900}
+.price-card .btn{margin-top:auto;width:100%}
+
+/* roadmap / gate */
+.road{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:860px){.road{grid-template-columns:1fr}}
+.road .panel{box-shadow:none}
+.road h3{font-size:1.1rem;margin-bottom:8px}
+.road p,.road li{color:var(--muted);font-size:.95rem}
+.road ul{margin:10px 0 0;padding-left:18px;display:grid;gap:6px}
+.gate{background:var(--ink);color:var(--bg);border-radius:var(--radius);padding:28px}
+@media(prefers-color-scheme:dark){.gate{background:var(--surface2);color:var(--ink)}}
+.gate h2{font-size:1.6rem;margin-bottom:10px}
+.gate p{opacity:.85;max-width:46rem}
+.gate-stats{display:flex;gap:14px;flex-wrap:wrap;margin-top:20px}
+.gate-stat{background:rgba(127,140,180,.18);border:1px solid rgba(127,140,180,.35);border-radius:14px;padding:14px 18px;min-width:150px}
+.gate-stat b{display:block;font-family:Archivo,sans-serif;font-size:1.5rem}
+.gate-stat span{font-size:.85rem;opacity:.8;font-weight:700}
+
+/* waitlist */
+.waitlist{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center}
+@media(max-width:860px){.waitlist{grid-template-columns:1fr}}
+.radio-row{display:grid;gap:10px}
+.radio-row label{display:flex;gap:10px;align-items:center;background:var(--bg);border:1.5px solid var(--line);
+  border-radius:12px;padding:13px 14px;font-weight:700;cursor:pointer;min-height:48px}
+.radio-row input{width:20px;height:20px;accent-color:var(--accent);flex:none}
+.success{display:none;background:var(--surface2);border:1.5px dashed var(--accent);border-radius:14px;padding:18px;margin-top:16px}
+.success.show{display:block}
+.success h3{margin-bottom:6px}
+.success p{color:var(--muted);font-size:.94rem}
+footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--muted);font-size:.9rem}
+.foot{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+.hero>*,.theme-grid>*,.road>*,.waitlist>*,.split>*,.price-grid>*{min-width:0}
+</style>
+</head>
+<body>
+
+<div class="preview-strip">PREVIEW — not published. <span>Waitlist capture isn’t wired yet; nothing you type here is sent or stored.</span></div>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top" aria-label="ThemeLoop home">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15" fill="none" stroke="var(--accent)" stroke-width="5" stroke-dasharray="70 24" stroke-linecap="round" transform="rotate(-40 20 20)"/><circle cx="20" cy="20" r="5.5" fill="var(--lime)"/></svg>
+      <span>Theme<em>Loop</em></span>
+    </a>
+    <nav aria-label="Sections">
+      <a href="#themes">Themes</a><a href="#finder">Theme Finder</a><a href="#customizer">Customizer</a><a href="#pricing">Pricing</a>
+    </nav>
+    <a class="btn btn-lime" href="#waitlist">Join the waitlist</a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <div class="wrap hero">
+    <div>
+      <span class="eyebrow"><i></i> WordPress first · HTML export included</span>
+      <h1>New website themes every month. <span class="hl">One subscription,</span> every theme.</h1>
+      <p class="sub">Stop buying one-off templates that go stale. ThemeLoop drops a fresh, ready-to-launch theme every month — matched to your business, branded in minutes, yours to keep using.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="#finder">Find my theme — 5 questions</a>
+        <a class="btn btn-ghost" href="#themes">See the launch themes</a>
+      </div>
+      <div class="hero-points">
+        <span>3 themes at launch, +1 monthly</span>
+        <span>No watermarks</span>
+        <span>Free waitlist</span>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="stage-tag" id="stageTag">Live preview · Main Street</div>
+      <div class="browser">
+        <div class="browser-bar">
+          <span class="dot" style="background:#f87171"></span><span class="dot" style="background:#fbbf24"></span><span class="dot" style="background:#34d399"></span>
+          <span class="url" id="previewUrl">yourbusiness.com</span>
+        </div>
+        <div class="tp" id="themePreview" aria-live="polite">
+          <div class="tp-nav">
+            <span class="tp-brand" id="tpBrand">Your<b>Business</b></span>
+            <span class="tp-links"><span>Services</span><span>About</span><span>Reviews</span></span>
+            <span class="tp-cta" id="tpCta">Get a quote</span>
+          </div>
+          <div class="tp-hero">
+            <div class="tp-kicker" id="tpKicker">Local · Trusted · Fast</div>
+            <h3 id="tpHeadline">The local pros your neighbors already call.</h3>
+            <p id="tpSub">Same-week appointments, upfront pricing, and work guaranteed in writing. Book in under two minutes.</p>
+            <div class="tp-actions">
+              <span class="tp-btn" id="tpBtn1">Book now</span>
+              <span class="tp-btn alt" id="tpBtn2">See services</span>
+            </div>
+          </div>
+          <div class="tp-cards" id="tpCards"></div>
+          <div class="tp-foot"><span id="tpFootName">© YourBusiness</span><span>Built with ThemeLoop</span></div>
+        </div>
+      </div>
+      <p class="hint" style="margin-top:12px;text-align:center">This preview is live — pick a theme below, run the Finder, or rebrand it in the Customizer.</p>
+    </div>
+  </div>
+
+  <!-- THEMES -->
+  <section id="themes">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Three themes at launch. One more every month.</h2>
+        <p>We’re launching focused instead of bloated: three polished themes for the sites people actually build, each as a WordPress theme with an HTML export of the same design. Tap one to load it into the preview.</p>
+      </div>
+      <div class="theme-grid" id="themeGrid"></div>
+    </div>
+  </section>
+
+  <!-- FINDER -->
+  <section id="finder" style="background:var(--surface2)">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="ai-tag">AI Theme Finder · labelled AI, rule-based in v1</span>
+        <h2>Answer 5 questions. Get your match.</h2>
+        <p>No browsing 400 templates. Tell the Finder what you’re building and it ranks the launch themes for you — then drops your business name and colors into a live preview.</p>
+      </div>
+      <div class="panel" id="quizPanel" style="max-width:720px"></div>
+    </div>
+  </section>
+
+  <!-- CUSTOMIZER + COPY -->
+  <section id="customizer">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="ai-tag">AI Brand Customizer + Section &amp; Copy Generator</span>
+        <h2>Make it yours before you commit.</h2>
+        <p>Your name, your palette, your fonts — applied to the preview instantly, with CSS variables you can export. Then generate starter section copy so you’re never staring at lorem ipsum. Placeholder copy only: no fake reviews, ever.</p>
+      </div>
+      <div class="split">
+        <div class="panel">
+          <h3 style="margin-bottom:18px">Brand Customizer</h3>
+          <div class="field">
+            <label class="f" for="bizName">Business / site name</label>
+            <input type="text" id="bizName" value="YourBusiness" maxlength="40" autocomplete="organization">
+          </div>
+          <div class="field">
+            <label class="f">Color palette</label>
+            <div class="swatches" id="swatches" role="group" aria-label="Color palettes"></div>
+            <p class="hint" id="paletteName"></p>
+          </div>
+          <div class="field">
+            <label class="f">Font pairing</label>
+            <div class="font-opts" id="fontOpts" role="group" aria-label="Font pairings"></div>
+          </div>
+          <label class="f">Export — CSS variables</label>
+          <pre class="code" id="cssOut" aria-label="CSS variables export"></pre>
+          <div class="btn-row">
+            <button class="btn btn-primary" id="copyCss" type="button">Copy CSS</button>
+            <button class="btn btn-ghost" id="dlCss" type="button">Download .css</button>
+            <span class="toast" id="cssToast" role="status"></span>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3 style="margin-bottom:18px">Section &amp; Copy Generator</h3>
+          <div class="field">
+            <label class="f" for="industry">What do you do?</label>
+            <select id="industry">
+              <option value="home">Home services (plumbing, roofing, cleaning…)</option>
+              <option value="creator">Creator / portfolio (design, photo, video…)</option>
+              <option value="store">Online store / product</option>
+              <option value="food">Food &amp; hospitality</option>
+              <option value="coach">Coach / consultant</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="f" for="tone">Tone</label>
+            <select id="tone">
+              <option value="direct">Direct &amp; no-nonsense</option>
+              <option value="warm">Warm &amp; friendly</option>
+              <option value="bold">Bold &amp; confident</option>
+            </select>
+          </div>
+          <button class="btn btn-lime" id="genCopy" type="button" style="width:100%">Generate starter copy into preview</button>
+          <div id="copyOut" style="margin-top:18px"></div>
+          <p class="hint">Generated copy is a starting draft to edit — sections marked “your words here” (like testimonials) stay empty until you add real ones.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing" style="background:var(--surface2)">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Simple pricing, tested in the open.</h2>
+        <p>Launch pricing under test — tell us on the waitlist whether you’d actually pay it. That answer decides whether ThemeLoop launches.</p>
+      </div>
+      <div class="toggle" role="group" aria-label="Billing period">
+        <button type="button" id="billMonthly" aria-pressed="true">Monthly</button>
+        <button type="button" id="billYearly" aria-pressed="false">Yearly — save 35%</button>
+      </div>
+      <div class="price-grid">
+        <div class="price-card">
+          <h3>Free</h3>
+          <div class="price">$0<small> forever</small></div>
+          <p style="color:var(--muted);font-weight:600">Try the loop before you pay.</p>
+          <ul><li>1 launch theme</li><li>AI Theme Finder</li></ul>
+          <a class="btn btn-ghost" href="#waitlist">Join free waitlist</a>
+        </div>
+        <div class="price-card featured">
+          <span class="pop">PROPOSED PLAN</span>
+          <h3>Loop</h3>
+          <div class="price" id="loopPrice">$19<small>/month</small></div>
+          <p style="color:var(--muted);font-weight:600" id="loopNote">Every theme, every drop.</p>
+          <ul><li>All themes + 1 new theme monthly</li><li>WordPress + HTML export</li><li>Full Brand Customizer + CSS export</li><li>Section &amp; Copy Generator</li></ul>
+          <a class="btn btn-primary" href="#waitlist">Join the waitlist</a>
+        </div>
+        <div class="price-card">
+          <span class="pop" style="background:var(--surface2);color:var(--muted)">COMING SOON · PLANNED</span>
+          <h3>Loop + Backoffice</h3>
+          <div class="price">+$15<small>/month add-on</small></div>
+          <p style="color:var(--muted);font-weight:600">Your business dashboard on top of your theme. Planned — not built yet.</p>
+          <ul><li>Leads &amp; bookings inbox</li><li>Orders in one place</li><li>Simple analytics</li><li>Edit sections without touching WordPress</li></ul>
+          <a class="btn btn-ghost" href="#waitlist">Vote for Backoffice</a>
+        </div>
+      </div>
+<div class="sec-head" style="margin-top:56px">
+        <span class="ai-tag">Add-ons · planned, priced in the open</span>
+        <h2 style="font-size:clamp(1.6rem,3.5vw,2.2rem)">Want it done for you?</h2>
+        <p>Launch emphasis: done-for-you setup, Backoffice, and the Care plan. Everything below is planned — not built yet — and priced as a hypothesis. Tick what you’d want on the waitlist and that’s what gets built first.</p>
+      </div>
+      <div class="price-grid">
+        <div class="price-card featured">
+          <span class="pop">LAUNCH EMPHASIS</span>
+          <h3>Done-for-you setup</h3>
+          <div class="price">$149<small> one-time</small></div>
+          <p style="color:var(--muted);font-weight:600">We install your theme, brand it, and load your pages. You launch, not tinker.</p>
+          <ul><li>Theme installed + branded</li><li>Your pages &amp; sections set up</li><li>Launch checklist walkthrough</li></ul>
+          <a class="btn btn-primary" href="#waitlist">I’d want setup</a>
+        </div>
+        <div class="price-card featured">
+          <span class="pop">LAUNCH EMPHASIS</span>
+          <h3>Care plan</h3>
+          <div class="price">+$29<small>/month</small></div>
+          <p style="color:var(--muted);font-weight:600">Your site looked after, every month. Planned.</p>
+          <ul><li>Theme &amp; plugin updates</li><li>Backups + security checks</li><li>Small edits included</li></ul>
+          <a class="btn btn-primary" href="#waitlist">I’d want Care</a>
+        </div>
+        <div class="price-card">
+          <span class="pop" style="background:var(--surface2);color:var(--muted)">PLANNED</span>
+          <h3>Agency</h3>
+          <div class="price">$49<small>/month</small></div>
+          <p style="color:var(--muted);font-weight:600">For builders running client sites. Planned.</p>
+          <ul><li>10 sites</li><li>Backoffice included</li><li>Every theme + monthly drops</li></ul>
+          <a class="btn btn-ghost" href="#waitlist">I’d want Agency</a>
+        </div>
+        <div class="price-card">
+          <span class="pop" style="background:var(--surface2);color:var(--muted)">PLANNED</span>
+          <h3>Logo / brand kit</h3>
+          <div class="price">$79<small> one-time</small></div>
+          <p style="color:var(--muted);font-weight:600">A starter identity that matches your theme. Planned.</p>
+          <ul><li>Logo + favicon</li><li>Color &amp; font kit</li><li>Social profile versions</li></ul>
+          <a class="btn btn-ghost" href="#waitlist">I’d want a brand kit</a>
+        </div>
+        <div class="price-card">
+          <span class="pop" style="background:var(--surface2);color:var(--muted)">PLANNED</span>
+          <h3>AI credits pack</h3>
+          <div class="price">$9<small>/month</small></div>
+          <p style="color:var(--muted);font-weight:600">Finder &amp; Customizer stay free. Extra generations cost credits. Planned pricing.</p>
+          <ul><li>Extra copy generations</li><li>Extra section variants</li><li>Image generations when they ship</li></ul>
+          <a class="btn btn-ghost" href="#waitlist">I’d want AI credits</a>
+        </div>
+        <div class="price-card">
+          <span class="pop" style="background:var(--surface2);color:var(--muted)">PLANNED</span>
+          <h3>Loop+ early access</h3>
+          <div class="price">+$10<small>/month</small></div>
+          <p style="color:var(--muted);font-weight:600">Every new theme 30 days before everyone else. Planned.</p>
+          <ul><li>Drops 30 days early</li><li>Vote on next theme</li><li>Founding-member badge</li></ul>
+          <a class="btn btn-ghost" href="#waitlist">I’d want Loop+</a>
+        </div>
+        <div class="price-card">
+          <span class="pop" style="background:var(--surface2);color:var(--muted)">PLANNED</span>
+          <h3>SEO / content pack</h3>
+          <div class="price">+$39<small>/month</small></div>
+          <p style="color:var(--muted);font-weight:600">Monthly AI-drafted posts, labelled AI, edited by you before publish. Planned.</p>
+          <ul><li>Monthly post drafts</li><li>Local SEO page drafts</li><li>You approve everything</li></ul>
+          <a class="btn btn-ghost" href="#waitlist">I’d want content</a>
+        </div>
+      </div>
+      <p class="hint" style="margin-top:16px">Hypothesis under test: Loop at $19/mo or $149/yr (themes + updates + AI tools), free tier = 1 theme + Theme Finder. Backoffice is a planned +$15/mo add-on — not built yet, your waitlist vote decides if we build it. Agency is planned at $49/mo for 10 sites with Backoffice included. All add-on prices are hypotheses under test — nothing is charged or promised until the waitlist gate passes.</p>
+    </div>
+  </section>
+
+  <!-- ROADMAP -->
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>What’s in v1 — and what’s deliberately not.</h2>
+        <p>Small, honest scope. WordPress first, Shopify later, no paid AI APIs behind the curtain: v1’s “AI” tools run rule-based in your browser and are labelled as such.</p>
+      </div>
+      <div class="road">
+        <div class="panel">
+          <h3>At launch</h3>
+          <ul><li>3 themes: local services, portfolio/creator, store landing</li><li>WordPress theme + HTML export of each design</li><li>AI Theme Finder, Brand Customizer, Copy Generator</li><li>+1 new theme every month</li></ul>
+        </div>
+        <div class="panel">
+          <h3>Deferred</h3>
+          <ul><li>Shopify themes</li><li>Live AI image generation</li><li>Chat bot &amp; full-site generation</li><li>Marketplace / third-party themes</li></ul>
+        </div>
+        <div class="panel">
+          <h3>Never</h3>
+          <ul><li>Watermarks on your site</li><li>Fake reviews or testimonials</li><li>“AI” claims for things that aren’t</li><li>Locking your content in</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WAITLIST -->
+  <section id="waitlist" style="background:var(--surface2)">
+    <div class="wrap waitlist">
+      <div>
+        <h2 style="font-size:clamp(1.8rem,4vw,2.5rem);font-weight:900;margin-bottom:12px">Be first in the loop.</h2>
+        <p style="color:var(--muted);font-size:1.05rem;max-width:30rem">Join the free waitlist for launch access and the free tier. One honest question included — whether you’d pay — because that’s what decides if we build it.</p>
+      </div>
+      <form class="panel" id="waitForm" novalidate>
+        <div class="field">
+          <label class="f" for="email">Email</label>
+          <input type="email" id="email" placeholder="you@example.com" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label class="f">Would you pay $19/mo (or $149/yr) for every theme?</label>
+          <div class="radio-row">
+            <label><input type="radio" name="wouldpay" value="Yes — I'd pay $19/mo or $149/yr"> Yes, I’d pay that</label>
+            <label><input type="radio" name="wouldpay" value="Maybe — depends on the themes"> Maybe — depends on the themes</label>
+            <label><input type="radio" name="wouldpay" value="No — free tier only"> No — free tier only</label>
+          </div>
+        </div>
+        <div class="field">
+          <label class="f">Interested in Backoffice (+$15/mo add-on, planned: leads/bookings, orders, analytics, easy section editing)?</label>
+          <div class="radio-row">
+            <label><input type="radio" name="backoffice" value="Yes — I'd add Backoffice +$15/mo"> Yes, I’d add it</label>
+            <label><input type="radio" name="backoffice" value="Maybe — show me first"> Maybe — show me first</label>
+            <label><input type="radio" name="backoffice" value="No — themes only"> No — themes only</label>
+          </div>
+        </div>
+        <div class="field">
+          <label class="f">Which add-ons would you want? (tick any — planned, not built yet)</label>
+          <div class="radio-row">
+            <label><input type="checkbox" name="upsell" value="Done-for-you setup $149"> Setup $149</label>
+            <label><input type="checkbox" name="upsell" value="Care plan +$29/mo"> Care +$29/mo</label>
+            <label><input type="checkbox" name="upsell" value="Agency $49/mo 10 sites"> Agency $49/mo</label>
+            <label><input type="checkbox" name="upsell" value="Logo/brand kit $79"> Brand kit $79</label>
+            <label><input type="checkbox" name="upsell" value="AI credits pack $9/mo"> AI credits $9/mo</label>
+            <label><input type="checkbox" name="upsell" value="Loop+ early access +$10/mo"> Loop+ +$10/mo</label>
+            <label><input type="checkbox" name="upsell" value="SEO/content pack +$39/mo"> SEO/content +$39/mo</label>
+          </div>
+        </div>
+        <input type="text" id="company" name="company" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+        <button class="btn btn-primary" type="submit" id="waitSubmit" style="width:100%">Join the waitlist</button>
+        <p class="hint">We only use your email for ThemeLoop launch updates. No spam, unsubscribe anytime.</p>
+        <p class="hint" id="formError" role="alert" style="color:#c0392b;font-weight:800"></p>
+        <div class="success" id="formSuccess">
+          <h3>You’re in the loop.</h3>
+          <p id="successText"></p>
+          <div class="btn-row">
+            <button class="btn btn-ghost" type="button" id="copySignup">Copy my signup details</button>
+            <span class="toast" id="signupToast" role="status"></span>
+          </div>
+        </div>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span><strong style="color:var(--ink)">ThemeLoop</strong> — new website themes every month.</span>
+    <span>Waitlist open · WordPress first · Shopify deferred · AI tools labelled, rule-based in v1</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+
+/* ---------- data ---------- */
+var THEMES={
+  local:{id:"local",name:"Main Street",kind:"Local services",
+    blurb:"For plumbers, roofers, cleaners, salons — anyone whose phone should ring. Quote CTAs, service cards, trust sections up front.",
+    chips:["WordPress","HTML export","Quote-ready"],
+    thumb:"linear-gradient(135deg,#4f46e5,#7c6cf0)",
+    kicker:"Local · Trusted · Fast",cta:"Get a quote",
+    headline:"The local pros your neighbors already call.",
+    sub:"Same-week appointments, upfront pricing, and work guaranteed in writing. Book in under two minutes.",
+    btn1:"Book now",btn2:"See services",
+    cards:[["◈","Upfront pricing","Flat quotes before we start. No surprises on the invoice."],
+           ["✓","Guaranteed work","Every job backed in writing, or we come back free."],
+           ["◷","Same-week slots","Real availability, booked online in minutes."]]},
+  portfolio:{id:"portfolio",name:"Creator Folio",kind:"Portfolio / creator",
+    blurb:"For designers, photographers, and creators who sell themselves. Big work, clear packages, one obvious way to hire you.",
+    chips:["WordPress","HTML export","Gallery-first"],
+    thumb:"linear-gradient(135deg,#14172b,#3b3f63)",
+    kicker:"Portfolio · Selected work",cta:"Hire me",
+    headline:"Work that gets you hired, shown like it matters.",
+    sub:"A portfolio that leads with your best pieces, states your packages plainly, and makes booking a call effortless.",
+    btn1:"View work",btn2:"See packages",
+    cards:[["▦","Selected work","Your strongest pieces first — no endless scrolling."],
+           ["✎","Clear packages","Scope and starting prices, stated up front."],
+           ["→","Book a call","One tap from impressed to on your calendar."]]},
+  store:{id:"store",name:"Launch Store",kind:"Store landing",
+    blurb:"For a product that needs one page that sells. Hero offer, proof points, pricing, FAQ — built to convert, not to browse.",
+    chips:["WordPress","HTML export","Conversion-first"],
+    thumb:"linear-gradient(135deg,#0f766e,#14b8a6)",
+    kicker:"New drop · Limited run",cta:"Shop now",
+    headline:"One product. One page. Zero distractions.",
+    sub:"Everything a buyer needs — the offer, the proof, the price — on a single fast page that ends at checkout.",
+    btn1:"Buy now",btn2:"How it works",
+    cards:[["★","The offer","What it is and why it’s worth it, in one screen."],
+           ["✓","Proof points","Real specs and guarantees — never fake reviews."],
+           ["⚡","Fast checkout","From landing to paid in as few taps as possible."]]}
+};
+var PALETTES=[
+  {name:"Indigo + Lime",primary:"#4f46e5",accent:"#b8e62e",bg:"#ffffff",ink:"#14172b",soft:"#eef0ff"},
+  {name:"Coral + Ink",primary:"#e8503a",accent:"#ffc24b",bg:"#fffaf6",ink:"#221612",soft:"#fdeee7"},
+  {name:"Teal + Sand",primary:"#0f766e",accent:"#e9c46a",bg:"#f7fbf9",ink:"#0e2422",soft:"#e2f2ee"},
+  {name:"Violet + Pink",primary:"#7c3aed",accent:"#f472b6",bg:"#fdfaff",ink:"#221133",soft:"#f1e9fd"},
+  {name:"Mono + Amber",primary:"#181818",accent:"#f59e0b",bg:"#ffffff",ink:"#181818",soft:"#f2f2f2"},
+  {name:"Ocean + Sky",primary:"#0369a1",accent:"#38bdf8",bg:"#f5fafd",ink:"#0b2436",soft:"#e3f1f9"}
+];
+var FONTS=[
+  {name:"Modern",head:"Archivo, sans-serif",body:"Manrope, sans-serif",sample:"Archivo / Manrope"},
+  {name:"Editorial",head:"'Source Serif 4', serif",body:"Manrope, sans-serif",sample:"Source Serif / Manrope"},
+  {name:"Friendly",head:"Manrope, sans-serif",body:"Manrope, sans-serif",sample:"Manrope / Manrope"},
+  {name:"Technical",head:"'IBM Plex Mono', monospace",body:"Manrope, sans-serif",sample:"Plex Mono / Manrope"}
+];
+var COPY={
+  home:{theme:"local",
+    direct:{h:"Fixed right. Priced up front. Done this week.",s:"No vague estimates, no upsell games. You get a flat quote, a real appointment window, and work guaranteed in writing.",
+      c:[["◈","Flat quotes","The price we quote is the price you pay."],
+         ["✓","Written guarantee","If it isn’t right, we come back and make it right."],
+         ["◷","Real scheduling","Book a slot online — we show up when we said."]]},
+    warm:{h:"We treat your home like our own.",s:"Friendly local pros, honest pricing, and tidy work — the kind of service you’ll happily recommend to your street.",
+      c:[["♥","Neighbors first","Locally owned, locally accountable."],
+         ["✓","Tidy & careful","Drop cloths down, shoes off, mess gone."],
+         ["◷","Easy booking","Pick a time that suits your week."]]},
+    bold:{h:"The last call you’ll need to make.",s:"Others patch it. We fix it — guaranteed, priced flat, and finished on schedule. That’s the whole pitch.",
+      c:[["⚡","Fast response","Same-week slots, answered in minutes."],
+         ["✓","Guaranteed","In writing. Every single job."],
+         ["◈","No surprises","Flat price before we lift a tool."]]}},
+  creator:{theme:"portfolio",
+    direct:{h:"Design that earns its fee.",s:"Portfolio, packages, and starting prices — everything a client needs to say yes without a discovery-call maze.",
+      c:[["▦","Selected work","Best pieces first, context included."],
+         ["✎","Fixed packages","Scope and price, stated plainly."],
+         ["→","Book a call","Straight to the calendar."]]},
+    warm:{h:"Let’s make something you’ll love showing off.",s:"A friendly process, honest timelines, and work that sounds like you — only sharper.",
+      c:[["♥","Collaborative","You’re in the loop at every step."],
+         ["▦","Work with heart","Pieces chosen for story, not filler."],
+         ["→","Say hello","One message starts it."]]},
+    bold:{h:"Safe work is invisible work.",s:"I make the piece people remember — and the portfolio to prove it. Bring a brief with a pulse.",
+      c:[["⚡","Bold by default","No beige. No template energy."],
+         ["▦","Proof, not promises","The work is right there."],
+         ["→","Hire the nerve","Book before the slot’s gone."]]}},
+  store:{theme:"store",
+    direct:{h:"What it does. What it costs. Buy it.",s:"No fluff between you and checkout: the offer, the specs, the guarantee, and the price — one page, done.",
+      c:[["★","The offer","Exactly what you get, in one screen."],
+         ["✓","Guaranteed","Real terms, stated plainly."],
+         ["⚡","Quick checkout","Fewest taps to paid."]]},
+    warm:{h:"Made with care, priced with honesty.",s:"A small product with a big heart — and a page that tells its story without overselling it.",
+      c:[["♥","Small-batch","Made in limited runs."],
+         ["✓","Honest specs","What it is, what it isn’t."],
+         ["→","Easy returns","No-drama policy, in plain words."]]},
+    bold:{h:"You don’t need more. You need this.",s:"One product, engineered to be the last one you buy in its category. The page just gets out of the way.",
+      c:[["⚡","Built to last","Overbuilt on purpose."],
+         ["★","One offer","No comparison-chart paralysis."],
+         ["✓","Risk-free","Guarantee up front."]]}},
+  food:{theme:"local",
+    direct:{h:"Good food. Fair prices. Book a table.",s:"Menu, hours, and reservations without the treasure hunt. Everything a hungry visitor needs in ten seconds.",
+      c:[["◈","Menu up front","Prices included, always current."],
+         ["◷","Real hours","Including holidays — no surprises."],
+         ["→","Reserve fast","Two taps to a table."]]},
+    warm:{h:"Come hungry. Leave family.",s:"Recipes with a story, a room that feels like home, and a table with your name on it.",
+      c:[["♥","Family recipes","Three generations on the menu."],
+         ["★","Local favorites","The dishes regulars swear by."],
+         ["→","Book tonight","We’ll keep the lights warm."]]},
+    bold:{h:"The table everyone’s fighting for.",s:"Booked out most weekends for a reason. Grab your slot before someone hungrier does.",
+      c:[["⚡","Weekend rush","Reserve early or wait."],
+         ["★","Signature dish","The one they queue for."],
+         ["→","Book now","Before it’s gone."]]}},
+  coach:{theme:"portfolio",
+    direct:{h:"Clear goals. A real plan. Measurable progress.",s:"Who it’s for, what it costs, and what changes — stated plainly, so the right clients self-select.",
+      c:[["◈","The program","Structure, duration, deliverables."],
+         ["✓","Who it’s for","And honestly, who it isn’t."],
+         ["→","Apply","Short form, real reply."]]},
+    warm:{h:"You don’t have to figure it out alone.",s:"Supportive coaching with structure — steady progress without the hustle-culture noise.",
+      c:[["♥","Support first","Encouragement with accountability."],
+         ["✎","Your pace","A plan that fits your life."],
+         ["→","Start with a chat","No pressure, just clarity."]]},
+    bold:{h:"Excuses out. Results in.",s:"Direct coaching for people ready to do the work. If that’s you, the application takes four minutes.",
+      c:[["⚡","No fluff","Direct feedback, weekly."],
+         ["✓","Track record","Real client outcomes, with permission."],
+         ["→","Apply now","Limited spots each round."]]}}
+};
+
+/* ---------- state + preview ---------- */
+var state={theme:"local",palette:0,font:0,copy:null};
+var tp=$("themePreview");
+
+function bizName(){var v=$("bizName").value.trim();return v||"YourBusiness"}
+function renderPreview(){
+  var t=THEMES[state.theme],p=PALETTES[state.palette],f=FONTS[state.font];
+  tp.style.setProperty("--tp-primary",p.primary);
+  tp.style.setProperty("--tp-accent",p.accent);
+  tp.style.setProperty("--tp-bg",p.bg);
+  tp.style.setProperty("--tp-ink",p.ink);
+  tp.style.setProperty("--tp-soft",p.soft);
+  tp.style.setProperty("--tp-head",f.head);
+  tp.style.setProperty("--tp-body",f.body);
+  var name=bizName(),half=Math.ceil(name.length/2);
+  $("tpBrand").innerHTML=escapeHtml(name.slice(0,half))+"<b>"+escapeHtml(name.slice(half))+"</b>";
+  $("tpFootName").textContent="© "+name;
+  $("previewUrl").textContent=name.toLowerCase().replace(/[^a-z0-9]+/g,"")+".com";
+  $("stageTag").textContent="Live preview · "+t.name+" ("+t.kind+")";
+  $("tpKicker").textContent=t.kicker;
+  $("tpCta").textContent=t.cta;
+  var c=state.copy;
+  $("tpHeadline").textContent=c?c.h:t.headline;
+  $("tpSub").textContent=c?c.s:t.sub;
+  $("tpBtn1").textContent=t.btn1;$("tpBtn2").textContent=t.btn2;
+  var cards=c?c.c:t.cards;
+  $("tpCards").innerHTML=cards.map(function(card){
+    return '<div class="tp-card"><div class="ic" aria-hidden="true">'+card[0]+'</div><h4>'+escapeHtml(card[1])+'</h4><p>'+escapeHtml(card[2])+'</p></div>';
+  }).join("");
+  renderCss();
+  document.querySelectorAll(".theme-card").forEach(function(el){
+    el.setAttribute("aria-pressed",el.dataset.theme===state.theme?"true":"false");
+  });
+}
+function escapeHtml(s){return s.replace(/[&<>"']/g,function(ch){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]})}
+function cssText(){
+  var p=PALETTES[state.palette],f=FONTS[state.font],t=THEMES[state.theme];
+  return "/* ThemeLoop · "+t.name+" · "+p.name+" · "+f.name+" */\n:root {\n"+
+    "  --brand-primary: "+p.primary+";\n  --brand-accent:  "+p.accent+";\n"+
+    "  --brand-bg:      "+p.bg+";\n  --brand-ink:     "+p.ink+";\n  --brand-soft:    "+p.soft+";\n"+
+    "  --font-head: "+f.head+";\n  --font-body: "+f.body+";\n}";
+}
+function renderCss(){$("cssOut").textContent=cssText()}
+
+/* ---------- theme cards ---------- */
+$("themeGrid").innerHTML=Object.keys(THEMES).map(function(id){
+  var t=THEMES[id];
+  return '<button type="button" class="theme-card" data-theme="'+id+'" aria-pressed="false">'+
+    '<div class="theme-thumb" style="background:'+t.thumb+'" aria-hidden="true">'+
+      '<div class="bar" style="width:38%"></div><div class="bar" style="width:72%;height:16px"></div>'+
+      '<div class="bar" style="width:56%"></div><div class="bar dark" style="width:30%;height:22px;border-radius:8px;margin-top:auto"></div></div>'+
+    '<div class="theme-body"><h3>'+t.name+' <span style="color:var(--muted);font-size:.9rem">· '+t.kind+'</span></h3>'+
+    '<p>'+t.blurb+'</p><div class="theme-meta">'+t.chips.map(function(c,i){
+      return '<span class="chip'+(i===0?" on":"")+'">'+c+'</span>'}).join("")+
+    '</div></div></button>';
+}).join("");
+document.querySelectorAll(".theme-card").forEach(function(el){
+  el.addEventListener("click",function(){
+    state.theme=el.dataset.theme;state.copy=null;renderPreview();
+    document.querySelector(".stage").scrollIntoView({behavior:"smooth",block:"center"});
+  });
+});
+
+/* ---------- customizer ---------- */
+$("swatches").innerHTML=PALETTES.map(function(p,i){
+  return '<button type="button" class="swatch" data-i="'+i+'" aria-pressed="'+(i===0)+'" aria-label="'+p.name+'" title="'+p.name+'">'+
+    '<i style="background:'+p.primary+';--sw2:'+p.accent+'"></i></button>';
+}).join("");
+$("fontOpts").innerHTML=FONTS.map(function(f,i){
+  return '<button type="button" class="font-opt" data-i="'+i+'" aria-pressed="'+(i===0)+'">'+
+    '<span class="sample" style="font-family:'+f.head+'">Aa '+f.name+'</span><br><small>'+f.sample+'</small></button>';
+}).join("");
+function pickGroup(containerId,attr,apply){
+  $(containerId).addEventListener("click",function(e){
+    var btn=e.target.closest("button");if(!btn)return;
+    $(containerId).querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed","false")});
+    btn.setAttribute("aria-pressed","true");apply(parseInt(btn.dataset.i,10));renderPreview();
+  });
+}
+pickGroup("swatches","i",function(i){state.palette=i;$("paletteName").textContent=PALETTES[i].name});
+pickGroup("fontOpts","i",function(i){state.font=i});
+$("paletteName").textContent=PALETTES[0].name;
+$("bizName").addEventListener("input",renderPreview);
+
+function copyText(text,toastEl){
+  function done(){toastEl.textContent="Copied ✓";setTimeout(function(){toastEl.textContent=""},2200)}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done,function(){fallback()});
+  }else fallback();
+  function fallback(){
+    var ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);
+    ta.select();try{document.execCommand("copy");done()}catch(e){toastEl.textContent="Copy failed — select the text manually"}
+    document.body.removeChild(ta);
+  }
+}
+$("copyCss").addEventListener("click",function(){copyText(cssText(),$("cssToast"))});
+$("dlCss").addEventListener("click",function(){
+  var blob=new Blob([cssText()+"\n"],{type:"text/css"});
+  var a=document.createElement("a");a.href=URL.createObjectURL(blob);
+  a.download="themeloop-"+state.theme+"-brand.css";document.body.appendChild(a);a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},400);
+});
+
+/* ---------- copy generator ---------- */
+$("genCopy").addEventListener("click",function(){
+  var ind=$("industry").value,tone=$("tone").value;
+  var entry=COPY[ind];state.copy=entry[tone];state.theme=entry.theme;
+  renderPreview();
+  $("copyOut").innerHTML=
+    '<p style="font-weight:800;margin-bottom:6px">Loaded into the preview ↑</p>'+
+    '<p style="color:var(--muted);font-size:.95rem"><strong style="color:var(--ink)">Headline:</strong> '+escapeHtml(state.copy.h)+'<br>'+
+    '<strong style="color:var(--ink)">Sections:</strong> '+state.copy.c.map(function(c){return escapeHtml(c[1])}).join(" · ")+
+    '<br><strong style="color:var(--ink)">Testimonials:</strong> <em>your words here</em> — left empty until you add real customer quotes.</p>';
+  document.querySelector(".stage").scrollIntoView({behavior:"smooth",block:"center"});
+});
+
+/* ---------- quiz ---------- */
+var QUESTIONS=[
+  {q:"What kind of site are you building?",opts:[
+    {t:"A local business",s:"Services, bookings, phone calls",score:{local:3,portfolio:0,store:0}},
+    {t:"My portfolio / personal brand",s:"Show work, get hired",score:{local:0,portfolio:3,store:0}},
+    {t:"Selling a product",s:"One offer, straight to checkout",score:{local:0,portfolio:0,store:3}},
+    {t:"A mix",s:"Services plus a shop, or work plus products",score:{local:1,portfolio:1,store:1}}]},
+  {q:"What should a visitor do first?",opts:[
+    {t:"Call or request a quote",s:"Leads are the point",score:{local:3,portfolio:0,store:0}},
+    {t:"Look at my work, then contact me",s:"Proof before pitch",score:{local:0,portfolio:3,store:0}},
+    {t:"Buy the thing",s:"Fewest steps to paid",score:{local:0,portfolio:0,store:3}}]},
+  {q:"How much content do you have ready?",opts:[
+    {t:"Services, prices, service area",s:"Practical details, ready to list",score:{local:2,portfolio:0,store:1}},
+    {t:"Photos / projects / case studies",s:"Visual work to showcase",score:{local:0,portfolio:2,store:1}},
+    {t:"Product shots and specs",s:"One product, well documented",score:{local:0,portfolio:1,store:2}},
+    {t:"Barely anything yet",s:"I need starter copy too",score:{local:1,portfolio:1,store:1}}]},
+  {q:"What style fits your brand?",opts:[
+    {t:"Clean and trustworthy",s:"Calm, professional, no gimmicks",score:{local:2,portfolio:1,store:1},palette:2,font:0},
+    {t:"Bold and expressive",s:"Big type, strong color",score:{local:0,portfolio:2,store:1},palette:3,font:0},
+    {t:"Editorial and refined",s:"Serif headlines, lots of air",score:{local:0,portfolio:2,store:0},palette:4,font:1},
+    {t:"Warm and friendly",s:"Approachable, human",score:{local:2,portfolio:0,store:1},palette:1,font:2}]},
+  {q:"Where will the site live?",opts:[
+    {t:"WordPress",s:"ThemeLoop’s first platform",score:{local:1,portfolio:1,store:1}},
+    {t:"Plain HTML / anywhere",s:"Use the HTML export",score:{local:1,portfolio:1,store:1}},
+    {t:"Shopify (later)",s:"Deferred — join the waitlist to vote for it",score:{local:0,portfolio:0,store:2}}]}
+];
+var quiz={step:0,scores:{local:0,portfolio:0,store:0},palette:null,font:null};
+function renderQuiz(){
+  var panel=$("quizPanel");
+  if(quiz.step>=QUESTIONS.length){renderQuizResult();return}
+  var q=QUESTIONS[quiz.step];
+  panel.innerHTML=
+    '<div class="quiz-progress" aria-hidden="true">'+QUESTIONS.map(function(_,i){
+      return '<i class="'+(i<quiz.step?"done":"")+'"></i>'}).join("")+'</div>'+
+    '<p class="quiz-q">'+q.q+'</p><div class="opts">'+
+    q.opts.map(function(o,i){return '<button type="button" class="opt" data-i="'+i+'">'+o.t+'<small>'+o.s+'</small></button>'}).join("")+
+    '</div><div class="quiz-foot"><span>Question '+(quiz.step+1)+' of '+QUESTIONS.length+'</span>'+
+    (quiz.step>0?'<button type="button" class="link-btn" id="quizBack">← Back</button>':"<span></span>")+'</div>';
+  panel.querySelectorAll(".opt").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var o=q.opts[parseInt(btn.dataset.i,10)];
+      Object.keys(o.score).forEach(function(k){quiz.scores[k]+=o.score[k]});
+      if(o.palette!==undefined){quiz.palette=o.palette;quiz.font=o.font}
+      quiz.step++;renderQuiz();
+    });
+  });
+  var back=$("quizBack");
+  if(back)back.addEventListener("click",function(){quiz={step:0,scores:{local:0,portfolio:0,store:0},palette:null,font:null};renderQuiz()});
+}
+function renderQuizResult(){
+  var total=quiz.scores.local+quiz.scores.portfolio+quiz.scores.store||1;
+  var ranked=Object.keys(THEMES).map(function(id){
+    return{id:id,pct:Math.round(quiz.scores[id]/total*100)}}).sort(function(a,b){return b.pct-a.pct});
+  var best=ranked[0].id;
+  if(quiz.palette!==null){state.palette=quiz.palette;state.font=quiz.font;
+    document.querySelectorAll("#swatches button").forEach(function(b,i){b.setAttribute("aria-pressed",i===state.palette?"true":"false")});
+    document.querySelectorAll("#fontOpts button").forEach(function(b,i){b.setAttribute("aria-pressed",i===state.font?"true":"false")});
+    $("paletteName").textContent=PALETTES[state.palette].name;
+  }
+  state.theme=best;state.copy=null;renderPreview();
+  $("quizPanel").innerHTML=
+    '<p class="quiz-q">Your match: '+THEMES[best].name+' <span style="color:var(--muted);font-size:1rem">('+THEMES[best].kind+')</span></p>'+
+    '<p style="color:var(--muted);margin-bottom:14px">Loaded into the live preview above with your name and the palette from your style answer. Full ranking:</p>'+
+    ranked.map(function(r){
+      return '<div class="rank-row"><span class="name">'+THEMES[r.id].name+'</span>'+
+        '<span class="rank-bar"><i style="width:'+r.pct+'%"></i></span><span class="pct">'+r.pct+'%</span></div>'}).join("")+
+    '<div class="btn-row"><a class="btn btn-primary" href="#top">See my preview ↑</a>'+
+    '<button type="button" class="btn btn-ghost" id="quizAgain">Retake the Finder</button></div>';
+  $("quizAgain").addEventListener("click",function(){
+    quiz={step:0,scores:{local:0,portfolio:0,store:0},palette:null,font:null};renderQuiz();
+  });
+}
+renderQuiz();
+
+/* ---------- pricing toggle ---------- */
+function setBilling(yearly){
+  $("billMonthly").setAttribute("aria-pressed",yearly?"false":"true");
+  $("billYearly").setAttribute("aria-pressed",yearly?"true":"false");
+  $("loopPrice").innerHTML=yearly?'$149<small>/year</small>':'$19<small>/month</small>';
+  $("loopNote").textContent=yearly?"≈ $12.42/mo, billed yearly.":"Every theme, every drop.";
+}
+$("billMonthly").addEventListener("click",function(){setBilling(false)});
+$("billYearly").addEventListener("click",function(){setBilling(true)});
+
+/* ---------- waitlist (real capture via /api/waitlist) ---------- */
+var signupText="";
+$("waitForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var email=$("email").value.trim();
+  var pick=document.querySelector('input[name="wouldpay"]:checked');
+  var bo=document.querySelector('input[name="backoffice"]:checked');
+  var backoffice=bo?bo.value:"No answer";
+  var upsells=Array.prototype.map.call(document.querySelectorAll('input[name="upsell"]:checked'),function(c){return c.value}).join("; ")||"None";
+  var err=$("formError");
+  var btn=$("waitSubmit");
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){err.textContent="Enter a valid email to join the waitlist.";$("email").focus();return}
+  if(!pick){err.textContent="Pick a would-pay answer — that’s the whole point of the test.";return}
+  err.textContent="";
+  btn.disabled=true;btn.textContent="Joining…";
+  fetch("/api/waitlist",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:email,wouldpay:pick.value,backoffice:backoffice,upsells:upsells,theme:THEMES[state.theme].name,company:$("company").value})})
+  .then(function(r){return r.json().catch(function(){return{}}).then(function(d){if(!r.ok||!d.ok)throw new Error(d.error||"Signup failed");return d})})
+  .then(function(){
+    signupText="ThemeLoop waitlist\nEmail: "+email+"\nWould pay: "+pick.value+"\nBackoffice: "+backoffice+"\nAdd-ons: "+upsells+"\nMatched theme: "+THEMES[state.theme].name;
+    $("successText").textContent=email+" is on the ThemeLoop waitlist, with your answer recorded: “"+pick.value+"”. We’ll email you at launch — that’s it.";
+    $("formSuccess").classList.add("show");
+    btn.textContent="You’re in ✓";
+    $("formSuccess").scrollIntoView({behavior:"smooth",block:"center"});
+  })
+  .catch(function(){
+    var fd=new URLSearchParams({"form-name":"waitlist",email:email,wouldpay:pick.value,backoffice:backoffice,upsells:upsells,theme:THEMES[state.theme].name,company:$("company").value});
+    return fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:fd.toString()})
+    .then(function(r){if(!r.ok)throw new Error("form "+r.status);
+      signupText="ThemeLoop waitlist\nEmail: "+email+"\nWould pay: "+pick.value+"\nBackoffice: "+backoffice+"\nAdd-ons: "+upsells+"\nMatched theme: "+THEMES[state.theme].name;
+      $("successText").textContent=email+" is on the ThemeLoop waitlist, with your answer recorded: “"+pick.value+"”. We’ll email you at launch — that’s it.";
+      $("formSuccess").classList.add("show");btn.textContent="You’re in ✓";
+      $("formSuccess").scrollIntoView({behavior:"smooth",block:"center"});})
+    .catch(function(){btn.disabled=false;btn.textContent="Join the waitlist";
+      err.textContent="Signup didn’t go through — please try again in a minute. Nothing was recorded.";});
+  });
+});
+$("copySignup").addEventListener("click",function(){copyText(signupText,$("signupToast"))});
+
+renderPreview();
+})();
+</script>
+<form name="waitlist" method="POST" data-netlify="true" netlify-honeypot="company" hidden>
+  <input type="hidden" name="form-name" value="waitlist">
+  <input type="email" name="email"><input type="text" name="wouldpay"><input type="text" name="backoffice"><input type="text" name="upsells"><input type="text" name="theme"><input type="text" name="company">
+</form>
+</body>
+</html>
