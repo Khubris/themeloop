@@ -10,6 +10,15 @@
 <meta property="og:title" content="ThemeLoop — New website themes every month">
 <meta property="og:description" content="One subscription, every theme. WordPress first, HTML export included. Join the free waitlist.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://themeloop.vercel.app/">
+<meta property="og:image" content="https://themeloop.vercel.app/og.png">
+<meta property="og:image:width" content="1500">
+<meta property="og:image:height" content="500">
+<link rel="canonical" href="https://themeloop.vercel.app/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ThemeLoop — New website themes every month">
+<meta name="twitter:description" content="One subscription, every theme. WordPress first, HTML export included. Join the free waitlist.">
+<meta name="twitter:image" content="https://themeloop.vercel.app/og.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=IBM+Plex+Mono:wght@500;600&family=Manrope:wght@500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
@@ -79,6 +88,17 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 8
 .hero-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
 .hero-points{display:flex;gap:18px;flex-wrap:wrap;margin-top:22px;color:var(--muted);font-size:.9rem;font-weight:700}
 .hero-points span::before{content:"✓ ";color:var(--accent);font-weight:900}
+.demo-panel{margin-top:26px;background:var(--surface);border:1.5px solid var(--accent);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+.demo-panel h2{font-size:1.25rem;margin-bottom:4px}
+.demo-panel .ai-tag{margin-bottom:10px}
+.demo-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.demo-grid .full{grid-column:1/-1}
+@media(max-width:520px){.demo-grid{grid-template-columns:1fr}}
+.cancel-note{margin-top:18px;background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:14px 16px;color:var(--muted);font-size:.94rem;max-width:34rem}
+.cancel-note strong{color:var(--ink)}
+.more-addons{margin-top:18px}
+.more-addons summary{cursor:pointer;font-weight:800;color:var(--accent);padding:14px 4px;min-height:44px}
+.more-addons .price-grid{margin-top:8px}
 
 /* browser mockup */
 .stage{position:relative}
@@ -260,15 +280,47 @@ footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--muted);f
       <span class="eyebrow"><i></i> WordPress first · HTML export included</span>
       <h1>New website themes every month. <span class="hl">One subscription,</span> every theme.</h1>
       <p class="sub">Stop buying one-off templates that go stale. ThemeLoop drops a fresh, ready-to-launch theme every month — matched to your business, branded in minutes, yours to keep using.</p>
-      <div class="hero-ctas">
-        <a class="btn btn-primary" href="#finder">Find my theme — 5 questions</a>
-        <a class="btn btn-ghost" href="#themes">See the launch themes</a>
-      </div>
+      <form class="demo-panel" id="demoForm">
+        <span class="ai-tag">AI instant preview · labelled AI, rule-based in v1</span>
+        <h2>See your business in a theme — before any email.</h2>
+        <p class="hint" style="margin-top:0">Type three things. The preview updates live with your name, trade, and city. No signup, nothing sent anywhere.</p>
+        <div class="demo-grid">
+          <div class="field full" style="margin:0">
+            <label class="f" for="demoName">Business name</label>
+            <input type="text" id="demoName" placeholder="e.g. Lincoln Truck &amp; Auto Parts" maxlength="40" autocomplete="organization">
+          </div>
+          <div class="field" style="margin:0">
+            <label class="f" for="demoTrade">Trade</label>
+            <select id="demoTrade">
+              <option value="auto">Auto parts / salvage yard</option>
+              <option value="plumbing">Plumbing</option>
+              <option value="roofing">Roofing</option>
+              <option value="cleaning">Cleaning</option>
+              <option value="salon">Salon / barber</option>
+              <option value="food">Food &amp; hospitality</option>
+              <option value="creator">Creator / portfolio</option>
+              <option value="store">Online store</option>
+              <option value="coach">Coach / consultant</option>
+              <option value="other">Other local business</option>
+            </select>
+          </div>
+          <div class="field" style="margin:0">
+            <label class="f" for="demoCity">City</label>
+            <input type="text" id="demoCity" placeholder="e.g. Bloomington, IL" maxlength="40" autocomplete="address-level2">
+          </div>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-primary" type="submit">See my preview</button>
+          <a class="btn btn-ghost" href="#finder">Or take the 5-question Finder</a>
+        </div>
+        <p class="hint" id="demoStatus" role="status">Starter copy only — no fake reviews, ever. Edit every word before you launch.</p>
+      </form>
       <div class="hero-points">
         <span>3 themes at launch, +1 monthly</span>
         <span>No watermarks</span>
         <span>Free waitlist</span>
       </div>
+      <p class="cancel-note"><strong>Cancel anytime — keep your theme and content.</strong> If you cancel, your site stays up with the theme you have; you just stop getting new monthly drops and updates. No lock-in, no hostage content.</p>
     </div>
 
     <div class="stage">
@@ -424,7 +476,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--muted);f
 <div class="sec-head" style="margin-top:56px">
         <span class="ai-tag">Add-ons · planned, priced in the open</span>
         <h2 style="font-size:clamp(1.6rem,3.5vw,2.2rem)">Want it done for you?</h2>
-        <p>Launch emphasis: done-for-you setup, Backoffice, and the Care plan. Everything below is planned — not built yet — and priced as a hypothesis. Tick what you’d want on the waitlist and that’s what gets built first.</p>
+        <p>Start with three: done-for-you setup, Backoffice (above), and the Care plan. Everything is planned — not built yet — and priced as a hypothesis. Tick what you’d want on the waitlist and that’s what gets built first. The rest is folded below so it doesn’t shout over the main offer.</p>
       </div>
       <div class="price-grid">
         <div class="price-card featured">
@@ -443,6 +495,10 @@ footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--muted);f
           <ul><li>Theme &amp; plugin updates</li><li>Backups + security checks</li><li>Small edits included</li></ul>
           <a class="btn btn-primary" href="#waitlist">I’d want Care</a>
         </div>
+      </div>
+      <details class="more-addons">
+        <summary>More planned add-ons — Agency, brand kit, AI credits, Loop+, SEO/content (all hypotheses, vote on the waitlist)</summary>
+      <div class="price-grid">
         <div class="price-card">
           <span class="pop" style="background:var(--surface2);color:var(--muted)">PLANNED</span>
           <h3>Agency</h3>
@@ -484,6 +540,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--muted);f
           <a class="btn btn-ghost" href="#waitlist">I’d want content</a>
         </div>
       </div>
+      </details>
       <p class="hint" style="margin-top:16px">Hypothesis under test: Loop at $19/mo or $149/yr (themes + updates + AI tools), free tier = 1 theme + Theme Finder. Backoffice is a planned +$15/mo add-on — not built yet, your waitlist vote decides if we build it. Agency is planned at $49/mo for 10 sites with Backoffice included. All add-on prices are hypotheses under test — nothing is charged or promised until the waitlist gate passes.</p>
     </div>
   </section>
@@ -574,6 +631,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--muted);f
   <div class="wrap foot">
     <span><strong style="color:var(--ink)">ThemeLoop</strong> — new website themes every month.</span>
     <span>Waitlist open · WordPress first · Shopify deferred · AI tools labelled, rule-based in v1</span>
+    <span>More from the developer: <a href="https://linktr.ee/latticevaultpq">Linktree</a></span>
   </div>
 </footer>
 
@@ -815,6 +873,73 @@ $("genCopy").addEventListener("click",function(){
     '<br><strong style="color:var(--ink)">Testimonials:</strong> <em>your words here</em> — left empty until you add real customer quotes.</p>';
   document.querySelector(".stage").scrollIntoView({behavior:"smooth",block:"center"});
 });
+
+/* ---------- hero instant preview (rule-based, labelled AI) ---------- */
+var TRADES={
+  auto:{theme:"local",palette:0,label:"Auto parts",kicker:"Used parts · Fast answers",
+    h:function(n,c){return n+" — quality used parts in "+c+"."},
+    s:function(n,c){return "Call ahead and we’ll pull it for you. Honest condition, fair prices, and parts ready when you arrive in "+c+"."},
+    c:[["◈","Call-ahead pulls","We pull your part before you drive over."],
+       ["✓","Honest condition","Graded plainly — no surprises at the counter."],
+       ["◷","Fast counter","In, paid, and back on the road."]]},
+  plumbing:{theme:"local",palette:5,label:"Plumbing",kicker:"Local · Trusted · Fast",
+    h:function(n,c){return n+" — "+c+" plumbing, fixed right."},
+    s:function(n,c){return "Flat quotes, real appointment windows, and work guaranteed in writing across "+c+"."},
+    c:COPY.home.direct.c},
+  roofing:{theme:"local",palette:1,label:"Roofing",kicker:"Roofing · Free inspections",
+    h:function(n,c){return n+" — roofs "+c+" can trust."},
+    s:function(n,c){return "Free inspections, photo reports, and flat quotes before any work starts in "+c+"."},
+    c:[["◈","Free inspection","Photos and a plain-English report."],
+       ["✓","Written warranty","Workmanship backed in writing."],
+       ["◷","Storm response","Fast tarping when weather hits."]]},
+  cleaning:{theme:"local",palette:2,label:"Cleaning",kicker:"Cleaning · Book online",
+    h:function(n,c){return n+" — a cleaner home in "+c+"."},
+    s:function(n,c){return "Recurring or one-time cleans, booked online in minutes, same trusted cleaner each visit in "+c+"."},
+    c:COPY.home.warm.c},
+  salon:{theme:"local",palette:3,label:"Salon",kicker:"Salon · Book your chair",
+    h:function(n,c){return n+" — "+c+"’s chair is waiting."},
+    s:function(n,c){return "Cuts, color, and styling with online booking and honest starting prices in "+c+"."},
+    c:[["✎","Services & prices","Starting prices stated up front."],
+       ["◷","Book online","Pick your stylist and time."],
+       ["♥","Regulars welcome","Your notes saved for next visit."]]},
+  food:{theme:"local",palette:1,label:"Food & hospitality",kicker:"Menu · Hours · Reservations",
+    h:function(n,c){return n+" — come hungry in "+c+"."},
+    s:function(n,c){return "Menu, hours, and reservations without the treasure hunt, right here in "+c+"."},
+    c:COPY.food.warm.c},
+  creator:{theme:"portfolio",palette:3,label:"Creator / portfolio",kicker:"Portfolio · Selected work",
+    h:function(n,c){return n+" — work that gets hired."},
+    s:function(n,c){return "Selected work, clear packages, and one obvious way to book — based in "+c+", working everywhere."},
+    c:COPY.creator.direct.c},
+  store:{theme:"store",palette:2,label:"Online store",kicker:"New drop · Limited run",
+    h:function(n,c){return n+" — one product, zero distractions."},
+    s:function(n,c){return "The offer, the proof, and the price on one fast page. Ships from "+c+"."},
+    c:COPY.store.direct.c},
+  coach:{theme:"portfolio",palette:0,label:"Coach / consultant",kicker:"Coaching · Apply",
+    h:function(n,c){return n+" — clear goals, real progress."},
+    s:function(n,c){return "Who it’s for, what it costs, and what changes — stated plainly. Based in "+c+", coaching online."},
+    c:COPY.coach.direct.c},
+  other:{theme:"local",palette:0,label:"Local business",kicker:"Local · Trusted · Fast",
+    h:function(n,c){return n+" — serving "+c+" right."},
+    s:function(n,c){return "Honest pricing, real availability, and work guaranteed in writing across "+c+"."},
+    c:COPY.home.direct.c}
+};
+function runDemo(scroll){
+  var name=$("demoName").value.trim()||"YourBusiness";
+  var city=$("demoCity").value.trim()||"your town";
+  var tr=TRADES[$("demoTrade").value]||TRADES.other;
+  $("bizName").value=name;
+  state.theme=tr.theme;state.palette=tr.palette;
+  document.querySelectorAll("#swatches button").forEach(function(b,i){b.setAttribute("aria-pressed",i===state.palette?"true":"false")});
+  $("paletteName").textContent=PALETTES[state.palette].name;
+  state.copy={h:tr.h(name,city),s:tr.s(name,city),c:tr.c};
+  renderPreview();
+  $("tpKicker").textContent=tr.kicker+" · "+city;
+  $("demoStatus").textContent="Previewing "+name+" ("+tr.label+", "+city+") in the "+THEMES[tr.theme].name+" theme — rule-based starter copy, edit every word. Like it? Join the free waitlist below.";
+  if(scroll)document.querySelector(".stage").scrollIntoView({behavior:"smooth",block:"center"});
+}
+["demoName","demoCity"].forEach(function(id){$(id).addEventListener("input",function(){runDemo(false)})});
+$("demoTrade").addEventListener("change",function(){runDemo(false)});
+$("demoForm").addEventListener("submit",function(e){e.preventDefault();runDemo(true)});
 
 /* ---------- quiz ---------- */
 var QUESTIONS=[
